@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binder</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      color: #e6edf3;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #8b949e;
+      margin-bottom: 40px;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(177, 186, 196, 0.12);
+      border-top-color: #58a6ff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    #status {
+      font-size: 12px;
+      color: #8b949e;
+      min-height: 18px;
+    }
+
+    .credit {
+      position: absolute;
+      bottom: 20px;
+      font-size: 11px;
+      color: #30363d;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo"><img src="icon.png" alt="Binder" /></div>
+  <h1>Binder</h1>
+  <p class="tagline">Document Management</p>
+  <div class="spinner"></div>
+  <p id="status">Starting up…</p>
+  <p class="credit">Made by Spencer Paley-Sitko</p>
+</body>
+</html>

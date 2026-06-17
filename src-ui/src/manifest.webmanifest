@@ -1,0 +1,14 @@
+{
+  "background_color": "#1a2035",
+  "description": "Pop's Filing Cabinet — Document Management",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "256x256"
+    }
+  ],
+  "name": "Pop's Filing Cabinet",
+  "short_name": "PFC",
+  "start_url": "/"
+}

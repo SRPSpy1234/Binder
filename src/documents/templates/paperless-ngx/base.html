@@ -1,0 +1,72 @@
+<!doctype html>
+{% load static i18n %}
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="author" content="Binder project and contributors">
+        <meta name="robots" content="noindex,nofollow">
+
+        <title>
+            {% block head_title %}
+            {% endblock head_title %}
+        </title>
+        <link href="{% static 'bootstrap.min.css' %}" rel="stylesheet">
+        <link href="{% static 'base.css' %}" rel="stylesheet">
+    </head>
+
+    <body class="text-center">
+        <div class="position-absolute top-50 start-50 translate-middle">
+            <form class="form-accounts" id="form-account" method="post">
+                {% csrf_token %}
+                {% if APP_LOGO %}
+                    <img src="{{APP_LOGO}}" width="300" class="logo mb-1" />
+                    <div class="d-flex flex-column align-items-end mb-4">
+                        <span class="byline text-uppercase font-monospace">Binder</span>
+                    </div>
+                {% else %}
+                    <div class="mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#3b6fd4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <h1 style="font-size:1.6rem;font-weight:700;color:#1a2035;margin:0;letter-spacing:-0.02em;">{% if APP_TITLE %}{{ APP_TITLE }}{% else %}Binder{% endif %}</h1>
+                    </div>
+                {% endif %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.level_tag }}" role="alert">
+                    {{ message }}
+                    </div>
+                {% endfor %}
+                {% block form_top_content %}
+                {% endblock form_top_content %}
+                {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {% for field, errors in form.errors.items %}
+                            {% for error in errors %}
+                                {{ error }}
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                {% elif request.GET.sharelink_notfound %}
+                    <div class="alert alert-danger" role="alert">
+                    {% translate "Share link was not found." %}
+                    </div>
+                {% elif request.GET.sharelink_expired %}
+                    <div class="alert alert-danger" role="alert">
+                    {% translate "Share link has expired." %}
+                    </div>
+                {% endif %}
+
+                {% block form_content %}
+                {% endblock form_content %}
+            </form>
+            {% block after_form_content %}
+            {% endblock after_form_content %}
+        </div>
+    </body>
+</html>

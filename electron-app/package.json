@@ -1,0 +1,127 @@
+{
+  "name": "paperless-ngx-desktop",
+  "version": "3.0.0",
+  "description": "Paperless-ngx Desktop App for macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-ui": "cd ../src-ui && pnpm install && pnpm run build",
+    "setup-python": "uv python install 3.11 && uv venv ../venv --python 3.11 && uv pip install -r ../requirements.txt --python ../venv",
+    "dev": "electron .",
+    "pack": "electron-builder --mac --dir",
+    "dist": "electron-builder --mac",
+    "notarize": "node notarize.js"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^3.1.1",
+    "electron": "^42.4.0",
+    "electron-builder": "^26.0.0"
+  },
+  "dependencies": {
+    "electron-store": "^10.0.0"
+  },
+  "build": {
+    "appId": "com.binder.app",
+    "productName": "Binder",
+    "afterPack": "afterPack.js",
+    "afterSign": "notarize.js",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "icon.icns",
+      "identity": "BRADLEY JOSEPH SITKO (HGMJUPG9LN)",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.plist",
+      "signIgnore": [
+        ".*\\.py$",
+        ".*\\.pyc$",
+        ".*\\.pyi$",
+        ".*\\.txt$",
+        ".*\\.cfg$",
+        ".*\\.dist-info.*",
+        ".*\\.mo$",
+        ".*\\.po$",
+        ".*\\.mat$",
+        ".*\\.npy$",
+        ".*\\.npz$",
+        ".*tzdata/zoneinfo.*",
+        ".*\\.zoneinfo$",
+        ".*\\.json$",
+        ".*\\.html$",
+        ".*\\.css$",
+        ".*\\.js\\.map$"
+      ],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "loading.html",
+      "icon.icns",
+      "icon.png",
+      "icons/**",
+      "bin/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../src",
+        "to": "src",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../src-ui/dist",
+        "to": "dist-ui",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../venv",
+        "to": "venv",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../static",
+        "to": "static",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../paperless.conf.example",
+        "to": "paperless.conf.example"
+      },
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "dmg": {
+      "title": "Binder",
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  },
+  "allowScripts": {
+    "electron@36.9.5": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

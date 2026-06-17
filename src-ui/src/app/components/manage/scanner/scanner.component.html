@@ -1,0 +1,57 @@
+<pngx-page-header title="Scanner Setup" i18n-title></pngx-page-header>
+
+<div class="row">
+  <div class="col-md-8 col-lg-6">
+
+    <!-- Consume Folder -->
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">
+        <i-bs name="folder2-open" class="me-2"></i-bs>Binder Scan Folder
+      </div>
+      <div class="card-body">
+        <p class="text-muted mb-3">
+          Any file placed or saved into this folder will be automatically imported into Binder.
+          Point your scanner software here to get documents in instantly.
+        </p>
+        <div class="input-group">
+          <input type="text" class="form-control font-monospace" [value]="consumeDir" readonly>
+          <button class="btn btn-outline-secondary" (click)="copyPath()" title="Copy path">
+            <i-bs name="clipboard"></i-bs>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ScanSnap Setup -->
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">
+        <i-bs name="printer" class="me-2"></i-bs>ScanSnap Home Setup
+      </div>
+      <div class="card-body">
+        <p class="text-muted mb-1">Configure ScanSnap Home to scan directly into Binder:</p>
+        <ol class="mt-2">
+          <li class="mb-2">Open <strong>ScanSnap Home</strong> on your Mac or PC.</li>
+          <li class="mb-2">Click <strong>Add Profile</strong> (or edit an existing one).</li>
+          <li class="mb-2">Under <strong>Saving</strong> → <strong>Save to</strong>, choose <strong>Specify Folder</strong>.</li>
+          <li class="mb-2">Paste the Binder scan folder path above as the destination.</li>
+          <li class="mb-2">Set <strong>File Format</strong> to <strong>PDF</strong> (or JPEG).</li>
+          <li>Save the profile. Scans will now appear in Binder automatically.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Other scanners -->
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">
+        <i-bs name="question-circle" class="me-2"></i-bs>Other Scanners
+      </div>
+      <div class="card-body">
+        <p class="text-muted mb-0">
+          Any scanner that can save to a folder works with Binder — Brother, Epson, Canon, HP, and more.
+          Just set the scan destination to the Binder scan folder above. Supported formats: PDF, JPEG, PNG, TIFF.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>

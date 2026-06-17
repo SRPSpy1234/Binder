@@ -1,0 +1,187 @@
+<pngx-page-header
+  title="Google Drive"
+  i18n-title
+  info="Browse and download files from your connected Google Drive."
+  i18n-info>
+</pngx-page-header>
+
+<!-- Connected accounts -->
+<div class="d-flex align-items-center gap-3 mb-3">
+  <h5 class="mb-0" i18n>Connected accounts</h5>
+  @if (driveOAuthUrl) {
+    <a class="btn btn-sm btn-outline-secondary" [href]="driveOAuthUrl">
+      <i-bs name="google" class="me-1"></i-bs><ng-container i18n>Connect account</ng-container>
+    </a>
+  }
+</div>
+
+@if (loadingAccounts) {
+  <div class="mb-3">
+    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+    <ng-container i18n>Loading accounts...</ng-container>
+  </div>
+}
+
+@if (!loadingAccounts && accounts.length === 0) {
+  <p class="text-muted" i18n>
+    No Drive accounts connected.
+    @if (driveOAuthUrl) {
+      Click <strong>Connect account</strong> above to get started.
+    } @else {
+      Google Drive OAuth is not configured.
+    }
+  </p>
+}
+
+@for (account of accounts; track account.id) {
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <i-bs name="google" class="text-secondary"></i-bs>
+    <span class="fw-semibold">{{ account.email || account.name }}</span>
+    <button class="btn btn-sm btn-outline-secondary ms-auto"
+      (click)="syncAccount(account)"
+      [disabled]="syncing.has(account.id)">
+      @if (syncing.has(account.id)) {
+        <div class="spinner-border spinner-border-sm me-1" role="status"></div>
+      } @else {
+        <i-bs name="arrow-clockwise" class="me-1"></i-bs>
+      }
+      <ng-container i18n>Sync</ng-container>
+    </button>
+    <button class="btn btn-sm btn-outline-danger" (click)="disconnectAccount(account)">
+      <i-bs name="x-lg" class="me-1"></i-bs><ng-container i18n>Disconnect</ng-container>
+    </button>
+  </div>
+}
+
+<!-- File browser -->
+@if (accounts.length > 0) {
+  <hr class="my-4">
+
+  @if (loadingFiles) {
+    <div class="text-muted">
+      <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+      <ng-container i18n>Loading files...</ng-container>
+    </div>
+  } @else if (_allFiles.length === 0) {
+    <p class="text-muted" i18n>
+      No files found. Click <strong>Sync</strong> on an account above to index your Drive files.
+    </p>
+  } @else {
+    <div class="d-flex gap-3" style="min-height: 0">
+
+      <!-- Folder sidebar -->
+      <div style="min-width: 200px; max-width: 240px">
+        <h6 class="text-muted text-uppercase small mb-2" i18n>Folders</h6>
+        <ul class="list-unstyled mb-0">
+          <li>
+            <button class="btn btn-sm w-100 text-start d-flex align-items-center gap-2 mb-1"
+              [class.btn-primary]="selectedFolderId === null"
+              [class.btn-light]="selectedFolderId !== null"
+              (click)="selectFolder(null)">
+              <i-bs name="house-door" width="0.9em" height="0.9em"></i-bs>
+              <span i18n>All files</span>
+              <span class="ms-auto badge"
+                [class.bg-white]="selectedFolderId === null"
+                [class.text-primary]="selectedFolderId === null"
+                [class.bg-secondary]="selectedFolderId !== null"
+                [class.bg-opacity-25]="selectedFolderId !== null">
+                {{ _allFiles.length }}
+              </span>
+            </button>
+          </li>
+          @if (rootFiles.length > 0) {
+            <li>
+              <button class="btn btn-sm w-100 text-start d-flex align-items-center gap-2 mb-1"
+                [class.btn-primary]="selectedFolderId === ''"
+                [class.btn-light]="selectedFolderId !== ''"
+                (click)="selectFolder('')">
+                <i-bs name="file-earmark" width="0.9em" height="0.9em"></i-bs>
+                <span i18n>My Drive (root)</span>
+                <span class="ms-auto badge"
+                  [class.bg-white]="selectedFolderId === ''"
+                  [class.text-primary]="selectedFolderId === ''"
+                  [class.bg-secondary]="selectedFolderId !== ''"
+                  [class.bg-opacity-25]="selectedFolderId !== ''">
+                  {{ rootFiles.length }}
+                </span>
+              </button>
+            </li>
+          }
+          @for (folder of folders; track folder.id) {
+            <li>
+              <button class="btn btn-sm w-100 text-start d-flex align-items-center gap-2 mb-1"
+                [class.btn-primary]="selectedFolderId === folder.id"
+                [class.btn-light]="selectedFolderId !== folder.id"
+                (click)="selectFolder(folder.id)">
+                <i-bs name="folder2" width="0.9em" height="0.9em"></i-bs>
+                <span class="text-truncate">{{ folder.name }}</span>
+                <span class="ms-auto badge flex-shrink-0"
+                  [class.bg-white]="selectedFolderId === folder.id"
+                  [class.text-primary]="selectedFolderId === folder.id"
+                  [class.bg-secondary]="selectedFolderId !== folder.id"
+                  [class.bg-opacity-25]="selectedFolderId !== folder.id">
+                  {{ folder.count }}
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- File table -->
+      <div class="flex-grow-1 overflow-auto">
+        @if (files.length === 0) {
+          <p class="text-muted" i18n>No files in this folder.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover table-sm">
+              <thead>
+                <tr>
+                  <th i18n>Name</th>
+                  <th class="d-none d-md-table-cell" i18n>Type</th>
+                  <th class="d-none d-sm-table-cell text-end" i18n>Size</th>
+                  <th class="d-none d-lg-table-cell" i18n>Modified</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (file of files; track file.id) {
+                  <tr>
+                    <td class="align-middle">
+                      <a [href]="file.web_view_link" target="_blank" rel="noopener" class="text-decoration-none">
+                        {{ file.name }}
+                      </a>
+                    </td>
+                    <td class="align-middle text-muted small d-none d-md-table-cell">
+                      {{ file.mime_type.split('/').pop() }}
+                    </td>
+                    <td class="align-middle text-end text-muted small d-none d-sm-table-cell">
+                      {{ formatBytes(file.size) }}
+                    </td>
+                    <td class="align-middle text-muted small d-none d-lg-table-cell">
+                      {{ file.modified_time ? (file.modified_time | date:'mediumDate') : '—' }}
+                    </td>
+                    <td class="align-middle text-end">
+                      @if (file.is_native) {
+                        <a class="btn btn-sm btn-outline-secondary" [href]="file.web_view_link"
+                          target="_blank" rel="noopener" title="Open in Drive" i18n-title>
+                          <i-bs name="box-arrow-up-right"></i-bs>
+                        </a>
+                      } @else {
+                        <button class="btn btn-sm btn-outline-primary" (click)="downloadFile(file)"
+                          title="Download" i18n-title>
+                          <i-bs name="download"></i-bs>
+                        </button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="text-muted small" i18n>{{ files.length }} file(s). Sync accounts to refresh.</p>
+        }
+      </div>
+    </div>
+  }
+}

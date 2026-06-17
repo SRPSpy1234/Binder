@@ -1,0 +1,6 @@
+documents
+locale
+manage
+paperless
+paperless_ai
+paperless_mail

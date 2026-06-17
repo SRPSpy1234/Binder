@@ -1,0 +1,15 @@
+venv/
+electron-app/dist/
+electron-app/node_modules/
+src-ui/node_modules/
+src-ui/dist/
+static/frontend/
+*.pyc
+__pycache__/
+*.env
+paperless.conf
+data/
+media/
+consume/
+export/
+static/
